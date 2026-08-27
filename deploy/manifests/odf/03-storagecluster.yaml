@@ -1,0 +1,38 @@
+# Apply after labeling control-plane nodes:
+#   oc label node --all cluster.ocs.openshift.io/openshift-storage="" --overwrite
+#
+# Lean profile on compact cluster. OSDs backed by gp3-csi block volumes.
+# Creates RWX-capable storage classes including:
+#   - ocs-storagecluster-ceph-rbd-virtualization (VM disks, live migration)
+#   - ocs-storagecluster-cephfs (shared file storage)
+
+apiVersion: ocs.openshift.io/v1
+kind: StorageCluster
+metadata:
+  name: ocs-storagecluster
+  namespace: openshift-storage
+spec:
+  resourceProfile: lean
+  storageDeviceSets:
+  - name: ocs-deviceset-gp3
+    count: 1
+    portable: true
+    replica: 3
+    placement:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: cluster.ocs.openshift.io/openshift-storage
+              operator: In
+              values:
+              - ""
+    dataPVCTemplate:
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 256Gi
+        storageClassName: gp3-csi
+        volumeMode: Block

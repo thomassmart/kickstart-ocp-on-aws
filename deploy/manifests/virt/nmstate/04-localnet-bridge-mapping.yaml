@@ -1,0 +1,18 @@
+# Sample OVN localnet bridge mapping for VM physical network access.
+# setup.sh applies an equivalent NodeNetworkConfigurationPolicy from
+# VIRT_PHYSICAL_NETWORK_NAME and VIRT_OVS_BRIDGE. This file is a reference
+# for manual applies; keep the localnet name in sync with your config.
+
+apiVersion: nmstate.io/v1
+kind: NodeNetworkConfigurationPolicy
+metadata:
+  name: virt-localnet-br-ex
+spec:
+  nodeSelector:
+    node-role.kubernetes.io/worker: ""
+  desiredState:
+    ovn:
+      bridge-mappings:
+        - localnet: localnet
+          bridge: br-ex
+          state: present

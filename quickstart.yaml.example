@@ -1,0 +1,32 @@
+# Optional quick-start config for ./setup.sh
+# Copy to quickstart.yaml in the repo root and fill in values.
+# Used when present; ignored when absent (falls back to deploy/.env or the wizard).
+#
+# Never put AWS_SECRET_ACCESS_KEY in this file. setup.sh prompts once, keeps it
+# in deploy/.env for re-runs, then asks to remove it after a successful finish.
+
+mandatory:
+  AWS_ACCESS_KEY_ID: ""
+  AWS_DEFAULT_REGION: us-east-2
+  CLUSTER_NAME: ocp
+  # Public Route 53 hosted zone you control (not a sample domain).
+  BASE_DOMAIN: example.com
+  # Expected apps domain: apps.<CLUSTER_NAME>.<BASE_DOMAIN>
+  CONTROL_PLANE_INSTANCE_TYPE: m5zn.metal
+  VIRT_PHYSICAL_NETWORK_NAME: localnet
+  VIRT_OVS_BRIDGE: br-ex
+  # Path to pull-secret JSON (absolute, ~, or relative to repo root). Prompted if empty.
+  PULL_SECRET_FILE: ""
+  # Path to SSH public key. Prompted if empty.
+  SSH_PUBLIC_KEY_FILE: ""
+
+optional:
+  APPLY_ACM: true
+  APPLY_DESCHEDULER: true
+  DEPLOY_WEB_SERVERS: true
+  APPLY_ACS_SCAN_SCHEDULE: true
+  WEB_SERVERS_VM_COUNT: 12
+  # ACS daily scan (UTC). Override as needed.
+  ACS_SCAN_HOUR: 17
+  ACS_SCAN_MINUTE: 0
+  ACS_SCAN_TIMEZONE: UTC

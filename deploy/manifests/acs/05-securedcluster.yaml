@@ -1,0 +1,19 @@
+# Colocated SecuredCluster on the same cluster as Central (stackrox namespace).
+# centralEndpoint omitted: Sensor uses Central in the same namespace.
+# Apply only after Central is Available.
+
+apiVersion: platform.stackrox.io/v1alpha1
+kind: SecuredCluster
+metadata:
+  name: stackrox-secured-cluster-services
+  namespace: stackrox
+spec:
+  admissionControl:
+    listenOnCreates: true
+    listenOnEvents: true
+    listenOnUpdates: true
+  clusterName: ocp
+  perNode:
+    collector:
+      collection: CORE_BPF
+    taintToleration: TolerateTaints

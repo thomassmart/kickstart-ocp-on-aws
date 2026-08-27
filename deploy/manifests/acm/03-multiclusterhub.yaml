@@ -1,0 +1,8 @@
+# Hub self-manages as local-cluster when disableHubSelfManagement is false (default).
+apiVersion: operator.open-cluster-management.io/v1
+kind: MultiClusterHub
+metadata:
+  name: multiclusterhub
+  namespace: open-cluster-management
+spec:
+  availabilityConfig: High

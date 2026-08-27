@@ -1,0 +1,40 @@
+# Copy to deploy/cluster/ before install (or run ./setup.sh).
+# Placeholders are replaced by deploy/lib/install.sh from deploy/.env.
+#
+# Compact 3-node AWS IPI: schedulable control-plane nodes, zero workers.
+# On Apple Silicon Macs, openshift-install defaults to arm64 — architecture: amd64
+# is required for x86_64 metal instances (OpenShift Virtualization).
+
+apiVersion: v1
+baseDomain: {{BASE_DOMAIN}}
+metadata:
+  name: {{CLUSTER_NAME}}
+controlPlane:
+  architecture: amd64
+  name: master
+  replicas: 3
+  platform:
+    aws:
+      type: {{CONTROL_PLANE_INSTANCE_TYPE}}
+      rootVolume:
+        size: 120
+        type: gp3
+compute:
+- architecture: amd64
+  name: worker
+  platform: {}
+  replicas: 0
+networking:
+  clusterNetwork:
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  machineNetwork:
+  - cidr: 10.0.0.0/16
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.30.0.0/16
+platform:
+  aws:
+    region: {{AWS_DEFAULT_REGION}}
+pullSecret: '{{PULL_SECRET}}'
+sshKey: '{{SSH_PUBLIC_KEY}}'

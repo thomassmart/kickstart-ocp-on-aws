@@ -1,0 +1,57 @@
+# Local secrets and credentials — never commit
+quickstart.yaml
+deploy/.env
+.env
+.env.*
+!.env.example
+!deploy/.env.example
+deploy/secrets/
+secrets/
+auth/
+tls/
+
+# Red Hat pull secrets (any name/path)
+pull-secret
+pull-secret.*
+**/pull-secret*
+*.pull-secret
+
+# Keys, kubeconfigs, and cluster passwords
+*.pem
+*.key
+*.crt
+*.kubeconfig
+**/kubeconfig
+kubeadmin-password
+id_rsa
+id_ed25519
+id_ecdsa
+
+# Installer artifacts and cluster state
+deploy/cluster/
+cluster/
+.openshift_install.log
+*.openshift_install.log
+.openshift_install_state.json
+*.openshift_install_state.json
+.clusterapi_output/
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+terraform.tfvars.json
+terraform.platform.auto.tfvars.json
+**/install-config.yaml
+!deploy/installer/install-config.yaml.template
+
+# Downloaded tools (roxctl, etc.)
+.tools/
+deploy/.tools/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.cursor/
+*.swp
+*~

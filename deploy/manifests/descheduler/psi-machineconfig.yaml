@@ -1,0 +1,25 @@
+# Required for KubeVirtRelieveAndMigrate (psi=1 kernel arg).
+# Nodes reboot when this is first applied. Name prefix 99- overrides the
+# default 98-* config that disables PSI.
+# Both master and worker pools are included: compact clusters use the master
+# pool only; standard clusters need worker.
+---
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  labels:
+    machineconfiguration.openshift.io/role: master
+  name: 99-openshift-machineconfig-master-psi-karg
+spec:
+  kernelArguments:
+    - psi=1
+---
+apiVersion: machineconfiguration.openshift.io/v1
+kind: MachineConfig
+metadata:
+  labels:
+    machineconfiguration.openshift.io/role: worker
+  name: 99-openshift-machineconfig-worker-psi-karg
+spec:
+  kernelArguments:
+    - psi=1

@@ -1,0 +1,9 @@
+# Apply after ODF StorageCluster is Ready so the virtualization storage class exists.
+# ocs-storagecluster-ceph-rbd-virtualization is created when CNV and ODF are both present.
+
+apiVersion: hco.kubevirt.io/v1beta1
+kind: HyperConverged
+metadata:
+  name: kubevirt-hyperconverged
+  namespace: openshift-cnv
+spec: {}

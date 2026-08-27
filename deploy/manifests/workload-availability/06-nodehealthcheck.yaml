@@ -1,0 +1,23 @@
+apiVersion: remediation.medik8s.io/v1alpha1
+kind: NodeHealthCheck
+metadata:
+  name: openshift-cluster-node-health-check
+  namespace: openshift-workload-availability
+spec:
+  minHealthy: 51%
+  remediationTemplate:
+    apiVersion: fence-agents-remediation.medik8s.io/v1alpha1
+    kind: FenceAgentsRemediationTemplate
+    name: far-template-aws
+    namespace: openshift-workload-availability
+  selector:
+    matchExpressions:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+  unhealthyConditions:
+  - duration: 300s
+    status: "False"
+    type: Ready
+  - duration: 300s
+    status: Unknown
+    type: Ready

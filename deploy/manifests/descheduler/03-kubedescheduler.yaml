@@ -1,0 +1,17 @@
+# Kube Descheduler for OpenShift Virtualization workload balancing.
+# mode Automatic evicts pods; KubeVirtRelieveAndMigrate is the Virt-aware profile.
+apiVersion: operator.openshift.io/v1
+kind: KubeDescheduler
+metadata:
+  name: cluster
+  namespace: openshift-kube-descheduler-operator
+spec:
+  managementState: Managed
+  mode: Automatic
+  deschedulingIntervalSeconds: 3600
+  profiles:
+  - KubeVirtRelieveAndMigrate
+  profileCustomizations:
+    devActualUtilizationProfile: PrometheusCPUMemoryCombinedProfile
+    devDeviationThresholds: AsymmetricLow
+    devEnableSoftTainter: true
